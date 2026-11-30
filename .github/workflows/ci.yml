@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      fault:
+        description: 'Fault to inject (curiosity experiments)'
+        type: choice
+        options: [none, crash, broken, slow]
+        default: none
 jobs:
   build:
     name: Build
@@ -85,6 +91,10 @@ jobs:
           color=$(echo "$coverage < 80" | bc | awk '{if ($1) print "red"; else print "green"}')
           curl -s -X POST "https://pizza-factory.cs329.click/api/badge/${{ secrets.NET_ID }}/jwtpizzaservicecoverage?label=Coverage&value=$coverage%25&color=$color" -H "authorization: bearer ${{ secrets.FACTORY_API_KEY }}"
 
+      - name: Write fault file
+        run: |
+          printf '{"fault": "%s"}' "${{ inputs.fault || 'none' }}" > src/fault.json
+
       - name: Create dist
         run: |
           mkdir dist
@@ -137,9 +147,27 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: 'jwt-pizza-service'
         run: |
-          docker build --platform=linux/arm64 -t $ECR_REGISTRY/$ECR_REPOSITORY --push .
-          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:latest" >>  $GITHUB_OUTPUT
+          docker build --platform=linux/arm64 -t $ECR_REGISTRY/$ECR_REPOSITORY:latest -t $ECR_REGISTRY/$ECR_REPOSITORY:$version --push .
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$version" >> $GITHUB_OUTPUT
+
+      - name: Record current task definition
+        run: |
+          prev=$(aws ecs describe-services --cluster jwt-pizza-service --services jwt-pizza-service --query 'services[0].taskDefinition' --output text)
+          echo "PREV_TD=$prev" >> $GITHUB_ENV
+          aws ecs describe-task-definition --task-definition "$prev" --query taskDefinition > task-definition.json
+
+      - name: Render task definition
+        id: render
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: jwt-pizza-service
+          image: ${{ steps.build-image.outputs.image }}
 
       - name: Deploy new container
-        run: |
-          aws ecs update-service --cluster jwt-pizza-service --service jwt-pizza-service --force-new-deployment
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render.outputs.task-definition }}
+          cluster: jwt-pizza-service
+          service: jwt-pizza-service
+          wait-for-service-stability: false

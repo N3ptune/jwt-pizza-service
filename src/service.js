@@ -7,6 +7,7 @@ const version = require('./version.json');
 const config = require('./config.js');
 const metrics = require('./metrics.js');
 const logger = require('./logger.js');
+const fault = require('./fault.js');
 
 const app = express();
 app.use(express.json());
@@ -25,6 +26,7 @@ const apiRouter = express.Router();
 app.use('/api', apiRouter);
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/user', userRouter);
+apiRouter.use('/order', fault.brokenOrders(fault.readFault()));
 apiRouter.use('/order', orderRouter);
 apiRouter.use('/franchise', franchiseRouter);
 
