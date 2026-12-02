@@ -79,3 +79,20 @@ test('order with unknown menu item fails', async () => {
   const res = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerToken}`).send(order);
   expect(res.status).toBe(500);
 });
+
+test('chaos toggle', async () => {
+  const denied = await request(app).put('/api/order/chaos/true').set('Authorization', `Bearer ${dinerToken}`);
+  expect(denied.body).toEqual({ chaos: false });
+
+  const on = await request(app).put('/api/order/chaos/true').set('Authorization', `Bearer ${adminToken}`);
+  expect(on.body).toEqual({ chaos: true });
+
+  const spy = jest.spyOn(Math, 'random').mockReturnValue(0);
+  const order = { franchiseId, storeId, items: [{ menuId: menuItem.id, description: 'chaos', price: 0.0001 }] };
+  const res = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerToken}`).send(order);
+  expect(res.status).toBe(500);
+  spy.mockRestore();
+
+  const off = await request(app).put('/api/order/chaos/false').set('Authorization', `Bearer ${adminToken}`);
+  expect(off.body).toEqual({ chaos: false });
+});
