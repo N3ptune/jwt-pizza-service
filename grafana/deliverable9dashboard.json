@@ -15,48 +15,7 @@
   "editable": true,
   "graphTooltip": 1,
   "templating": {
-    "list": [
-      {
-        "name": "source",
-        "label": "Environment",
-        "type": "custom",
-        "query": "jwt-pizza-service,jwt-pizza-service-dev",
-        "current": {
-          "text": "jwt-pizza-service",
-          "value": "jwt-pizza-service"
-        },
-        "options": [
-          {
-            "text": "jwt-pizza-service",
-            "value": "jwt-pizza-service",
-            "selected": true
-          },
-          {
-            "text": "jwt-pizza-service-dev",
-            "value": "jwt-pizza-service-dev",
-            "selected": false
-          }
-        ]
-      },
-      {
-        "name": "log_type",
-        "label": "Log type",
-        "type": "custom",
-        "query": "http,db,factory,exception",
-        "multi": true,
-        "includeAll": true,
-        "allValue": ".+",
-        "current": {
-          "text": [
-            "All"
-          ],
-          "value": [
-            "$__all"
-          ]
-        },
-        "options": []
-      }
-    ]
+    "list": []
   },
   "annotations": {
     "list": []
@@ -95,7 +54,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(rate(http_requests_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum(rate(http_requests_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "Total",
           "refId": "Q0",
           "range": true
@@ -105,7 +64,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum by (method)(rate(http_requests_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum by (method)(rate(http_requests_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "{{method}}",
           "refId": "Q1",
           "range": true
@@ -245,7 +204,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(active_users{source=\"$source\"})",
+          "expr": "sum(active_users{source=\"jwt-pizza-service\"})",
           "legendFormat": "Active users",
           "refId": "Q2",
           "range": true
@@ -306,7 +265,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum by (status)(rate(auth_attempts_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum by (status)(rate(auth_attempts_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "{{status}}",
           "refId": "Q3",
           "range": true
@@ -414,7 +373,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(rate(pizzas_sold_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum(rate(pizzas_sold_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "Sold",
           "refId": "Q4",
           "range": true
@@ -424,7 +383,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(rate(pizza_creation_failures_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum(rate(pizza_creation_failures_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "Creation failures",
           "refId": "Q5",
           "range": true
@@ -519,7 +478,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(rate(revenue_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum(rate(revenue_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "Revenue",
           "refId": "Q6",
           "range": true
@@ -600,7 +559,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(increase(pizzas_sold_total{source=\"$source\"}[$__range]))",
+          "expr": "sum(increase(pizzas_sold_total{source=\"jwt-pizza-service\"}[$__range]))",
           "legendFormat": "Pizzas sold",
           "refId": "Q7",
           "range": false,
@@ -662,7 +621,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(increase(pizza_creation_failures_total{source=\"$source\"}[$__range]))",
+          "expr": "sum(increase(pizza_creation_failures_total{source=\"jwt-pizza-service\"}[$__range]))",
           "legendFormat": "Failures",
           "refId": "Q8",
           "range": false,
@@ -724,7 +683,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum(increase(revenue_total{source=\"$source\"}[$__range]))",
+          "expr": "sum(increase(revenue_total{source=\"jwt-pizza-service\"}[$__range]))",
           "legendFormat": "Revenue",
           "refId": "Q9",
           "range": false,
@@ -799,7 +758,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "max(request_latency{source=\"$source\"})",
+          "expr": "max(request_latency{source=\"jwt-pizza-service\"})",
           "legendFormat": "Service endpoint",
           "refId": "Q10",
           "range": true
@@ -809,7 +768,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "max(pizza_creation_latency{source=\"$source\"})",
+          "expr": "max(pizza_creation_latency{source=\"jwt-pizza-service\"})",
           "legendFormat": "Pizza creation",
           "refId": "Q11",
           "range": true
@@ -904,7 +863,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "max(cpu_usage{source=\"$source\"})",
+          "expr": "max(cpu_usage{source=\"jwt-pizza-service\"})",
           "legendFormat": "CPU",
           "refId": "Q12",
           "range": true
@@ -914,7 +873,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "max(memory_usage{source=\"$source\"})",
+          "expr": "max(memory_usage{source=\"jwt-pizza-service\"})",
           "legendFormat": "Memory",
           "refId": "Q13",
           "range": true
@@ -1008,7 +967,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "max(cpu_usage{source=\"$source\"})",
+          "expr": "max(cpu_usage{source=\"jwt-pizza-service\"})",
           "legendFormat": "CPU",
           "refId": "Q14",
           "range": true
@@ -1072,7 +1031,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "max(memory_usage{source=\"$source\"})",
+          "expr": "max(memory_usage{source=\"jwt-pizza-service\"})",
           "legendFormat": "Memory",
           "refId": "Q15",
           "range": true
@@ -1137,7 +1096,7 @@
             "type": "prometheus",
             "uid": "grafanacloud-prom"
           },
-          "expr": "sum by (status)(rate(http_responses_total{source=\"$source\"}[1m])) * 60",
+          "expr": "sum by (status)(rate(http_responses_total{source=\"jwt-pizza-service\"}[1m])) * 60",
           "legendFormat": "{{status}}",
           "refId": "Q16",
           "range": true
@@ -1275,7 +1234,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "sum by (type) (count_over_time({component=\"$source\", type=~\"$log_type\"} [1m]))",
+          "expr": "sum by (type) (count_over_time({component=\"jwt-pizza-service\"} [1m]))",
           "legendFormat": "{{type}}",
           "refId": "L17",
           "queryType": "range"
@@ -1400,7 +1359,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "sum by (level) (count_over_time({component=\"$source\", type=~\"$log_type\"} [1m]))",
+          "expr": "sum by (level) (count_over_time({component=\"jwt-pizza-service\"} [1m]))",
           "legendFormat": "{{level}}",
           "refId": "L18",
           "queryType": "range"
@@ -1493,7 +1452,7 @@
     {
       "type": "logs",
       "title": "All logs",
-      "description": "Every log event. Use the Log type dropdown to filter. Passwords, tokens, and JWTs are masked.",
+      "description": "Every log event. Passwords, tokens, and JWTs are masked.",
       "gridPos": {
         "h": 14,
         "w": 24,
@@ -1510,7 +1469,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "{component=\"$source\", type=~\"$log_type\"} | json",
+          "expr": "{component=\"jwt-pizza-service\"} | json",
           "legendFormat": "",
           "refId": "L19",
           "queryType": "range"
@@ -1548,7 +1507,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "{component=\"$source\", type=\"http\"} | json",
+          "expr": "{component=\"jwt-pizza-service\", type=\"http\"} | json",
           "legendFormat": "",
           "refId": "L20",
           "queryType": "range"
@@ -1586,7 +1545,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "{component=\"$source\", type=\"db\"} | json",
+          "expr": "{component=\"jwt-pizza-service\", type=\"db\"} | json",
           "legendFormat": "",
           "refId": "L21",
           "queryType": "range"
@@ -1624,7 +1583,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "{component=\"$source\", type=\"factory\"} | json",
+          "expr": "{component=\"jwt-pizza-service\", type=\"factory\"} | json",
           "legendFormat": "",
           "refId": "L22",
           "queryType": "range"
@@ -1662,7 +1621,7 @@
             "type": "loki",
             "uid": "grafanacloud-logs"
           },
-          "expr": "{component=\"$source\", type=\"exception\"} | json",
+          "expr": "{component=\"jwt-pizza-service\", type=\"exception\"} | json",
           "legendFormat": "",
           "refId": "L23",
           "queryType": "range"

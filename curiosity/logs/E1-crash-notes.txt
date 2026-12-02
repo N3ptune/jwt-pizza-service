@@ -1,0 +1,32 @@
+[16:22:38] start exp=E1 fault=crash td_before=jwt-pizza-service:7 version_before=20261130.161548
+[16:22:47] fault run dispatched id=46461177729
+[16:25:06] fault run 46461177729 conclusion=success url=https://github.com/N3ptune/jwt-pizza-service/actions/runs/46461177729
+[16:41:51] service NOT stable 900s after fault run finished
+[16:41:54] after fault: td=jwt-pizza-service:8 version=20261130.161548 menu=200
+[16:42:02] reset run dispatched id=46464872636
+[16:44:00] reset run 46464872636 conclusion=success url=https://github.com/N3ptune/jwt-pizza-service/actions/runs/46464872636
+[16:46:56] reset: expected_version=20261130.164228 live_version=20261130.164228 stable=yes
+[16:47:11] analysis:
+samples=626 span=16:22:39..16:47:03
+error_s=0 root_err_s=0 menu_err_s=0
+first_err= last_err= err_samples=0
+status pairs:
+    626   200 200
+version transitions:
+  16:22:39 20261130.161548
+  16:44:53 20261130.164228
+  16:44:56 20261130.161548
+  16:44:58 20261130.164228
+  16:45:03 20261130.161548
+  16:45:05 20261130.164228
+  16:45:08 20261130.161548
+  16:45:10 20261130.164228
+  16:45:12 20261130.161548
+  16:45:15 20261130.164228
+  16:45:17 20261130.161548
+  16:45:24 20261130.164228
+  16:45:26 20261130.161548
+  16:45:36 20261130.164228
+  16:45:41 20261130.161548
+  16:45:45 20261130.164228
+[16:47:11] done

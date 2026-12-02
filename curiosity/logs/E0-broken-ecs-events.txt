@@ -1,0 +1,51 @@
+# ECS service events since 2026-11-30T09:10:10 local (-07:00)
+2026-11-30T09:12:28.754000-07:00	(service jwt-pizza-service) has started 1 tasks: (task 7ce66ad0aefa479495ddf49e3d9d3977).
+2026-11-30T09:12:58.664000-07:00	(service jwt-pizza-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:480009779030:targetgroup/jwt-pizza-service/af4cf8419bd72eca)
+2026-11-30T09:13:49.373000-07:00	(service jwt-pizza-service) has stopped 1 running tasks: (task 99e7cc33a156460d92976a9ad59a8e28).
+2026-11-30T09:13:58.930000-07:00	(service jwt-pizza-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:480009779030:targetgroup/jwt-pizza-service/af4cf8419bd72eca)
+2026-11-30T09:13:58.936000-07:00	(service jwt-pizza-service, taskSet ecs-svc/3031821106955501416) has begun draining connections on 1 tasks.
+2026-11-30T09:15:00.317000-07:00	(service jwt-pizza-service) (deployment ecs-svc/1972492879298582560) deployment completed.
+2026-11-30T09:15:00.318000-07:00	(service jwt-pizza-service) has reached a steady state.
+2026-11-30T09:17:12.426000-07:00	(service jwt-pizza-service) has started 1 tasks: (task c75a3676067e46ba878b95763b41257c).
+2026-11-30T09:17:42.296000-07:00	(service jwt-pizza-service) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:480009779030:targetgroup/jwt-pizza-service/af4cf8419bd72eca)
+2026-11-30T09:18:32.746000-07:00	(service jwt-pizza-service) has stopped 1 running tasks: (task 7ce66ad0aefa479495ddf49e3d9d3977).
+2026-11-30T09:18:42.951000-07:00	(service jwt-pizza-service) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:480009779030:targetgroup/jwt-pizza-service/af4cf8419bd72eca)
+2026-11-30T09:18:42.957000-07:00	(service jwt-pizza-service, taskSet ecs-svc/1972492879298582560) has begun draining connections on 1 tasks.
+2026-11-30T09:19:34.513000-07:00	(service jwt-pizza-service) (deployment ecs-svc/0741999344833911647) deployment completed.
+2026-11-30T09:19:34.514000-07:00	(service jwt-pizza-service) has reached a steady state.
+
+# deployments
+[
+    {
+        "id": "ecs-svc/0741999344833911647",
+        "status": "PRIMARY",
+        "taskDefinition": "arn:aws:ecs:us-east-1:480009779030:task-definition/jwt-pizza-service:7",
+        "desiredCount": 1,
+        "pendingCount": 0,
+        "runningCount": 1,
+        "failedTasks": 0,
+        "createdAt": "2026-11-30T09:16:52.116000-07:00",
+        "updatedAt": "2026-11-30T09:19:34.454000-07:00",
+        "launchType": "FARGATE",
+        "platformVersion": "1.4.0",
+        "platformFamily": "Linux",
+        "networkConfiguration": {
+            "awsvpcConfiguration": {
+                "subnets": [
+                    "subnet-0c2a8a0d611b02b09",
+                    "subnet-0212110b8f25218b2",
+                    "subnet-0e04839fa55ad28c7",
+                    "subnet-03b74fdc5b866fa5b"
+                ],
+                "securityGroups": [
+                    "sg-0d50f123642020ca2"
+                ],
+                "assignPublicIp": "ENABLED"
+            }
+        },
+        "rolloutState": "COMPLETED",
+        "rolloutStateReason": "ECS deployment ecs-svc/0741999344833911647 completed."
+    }
+]
+
+# recently stopped tasks

@@ -78,17 +78,4 @@ while true; do
   sleep 15
 done &
 
-# Hungry diner: orders over 20 pizzas, which the factory rejects (creation failures + high latency)
-items=$(printf '{ "menuId": 1, "description": "Veggie", "price": 0.05 },%.0s' $(seq 1 21))
-items="[${items%,}]"
-while true; do
-  token=$(curl -s -X PUT "$host/api/auth" -d '{"email":"d@jwt.com", "password":"diner"}' -H "$json" | token_of)
-  curl -s -X POST "$host/api/order" -H "$json" -H "Authorization: Bearer $token" \
-    -d "{\"franchiseId\": 1, \"storeId\":1, \"items\":$items}" > /dev/null
-  echo "Ordered too many pizzas (expected failure)"
-  sleep 5
-  curl -s -X DELETE "$host/api/auth" -H "Authorization: Bearer $token" > /dev/null
-  sleep 295
-done &
-
 wait
