@@ -17,7 +17,7 @@ test('docs lists endpoints', async () => {
   const res = await request(app).get('/api/docs');
   expect(res.status).toBe(200);
   expect(res.body.endpoints.length).toBeGreaterThan(0);
-  expect(res.body.config.factory).toBeDefined();
+  expect(res.body.config).toBeUndefined();
 });
 
 test('unknown endpoint returns 404', async () => {

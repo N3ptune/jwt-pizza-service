@@ -115,4 +115,17 @@ test('delete franchise', async () => {
   const res = await request(app).delete(`/api/franchise/${franchise.id}`).set('Authorization', `Bearer ${adminToken}`);
   expect(res.status).toBe(200);
   expect(res.body.message).toBe('franchise deleted');
+});
+
+test('cannot delete franchise without auth', async () => {
+  const franchise = await createFranchise();
+  const res = await request(app).delete(`/api/franchise/${franchise.id}`);
+  expect(res.status).toBe(401);
+});
+
+test('diner cannot delete another franchise', async () => {
+  const franchise = await createFranchise();
+  const { token } = await registerDiner();
+  const res = await request(app).delete(`/api/franchise/${franchise.id}`).set('Authorization', `Bearer ${token}`);
+  expect(res.status).toBe(403);
 });

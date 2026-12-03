@@ -95,4 +95,12 @@ test('chaos toggle', async () => {
 
   const off = await request(app).put('/api/order/chaos/false').set('Authorization', `Bearer ${adminToken}`);
   expect(off.body).toEqual({ chaos: false });
+});
+
+test('client-supplied price is ignored (uses menu price)', async () => {
+  mockFactory(true, { reportUrl: 'http://report', jwt: 'factoryjwt' });
+  const order = { franchiseId, storeId, items: [{ menuId: menuItem.id, description: menuItem.title, price: 999 }] };
+  const res = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerToken}`).send(order);
+  expect(res.status).toBe(200);
+  expect(res.body.order.items[0].price).toBe(menuItem.price);
 });
